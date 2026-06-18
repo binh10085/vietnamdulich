@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chạm Vào Việt Nam | Cẩm Nang Du Lịch Cao Cấp</title>
+    <meta name="description"
+        content="Khám phá vẻ đẹp bất tận của dải đất hình chữ S. Cẩm nang du lịch cao cấp cung cấp thông tin chi tiết về các địa điểm nổi tiếng, lập lịch trình thông minh và đánh giá chân thực.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="light-mode">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-accent">Chạm vào</span> Việt Nam
+            </a>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#explore" class="nav-link active">Khám Phá</a></li>
+                <li><a href="#planner" class="nav-link">Lập Lịch Trình</a></li>
+                <li><a href="#reviews-section" class="nav-link">Đánh Giá</a></li>
+                <li><a href="#about" class="nav-link">Giới Thiệu</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button id="theme-toggle" class="btn-icon" aria-label="Toggle Theme">
+                    <i data-lucide="moon" class="icon-moon"></i>
+                    <i data-lucide="sun" class="icon-sun"></i>
+                </button>
+                <div class="menu-toggle" id="mobile-menu-btn">
+                    <i data-lucide="menu"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="hero-bg"
+            style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('./assets/hero.png');">
+        </div>
+        <div class="hero-content">
+            <span class="hero-subtitle">Vẻ Đẹp Bất Tận & Kỳ Vĩ</span>
+            <h1 class="hero-title">Khám Phá Việt Nam Theo Cách Của Bạn</h1>
+            <p class="hero-description">Trải nghiệm những kỳ quan thiên nhiên thế giới, những di sản văn hóa cổ kính và
+                những bãi biển thiên đường trải dài khắp dải đất hình chữ S.</p>
+
+            <!-- Quick Search Bar -->
+            <div class="search-container">
+                <div class="search-box">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Tìm điểm đến (Hạ Long, Hội An, Sa Pa...)...">
+                </div>
+                <button class="btn-primary" id="search-btn">Tìm kiếm</button>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"
+                    fill="var(--bg-primary)"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Explore Section -->
+        <section id="explore" class="section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Điểm Đến Nổi Bật</h2>
+                    <p class="section-subtitle">Gợi ý những địa điểm du lịch đáng trải nghiệm nhất tại Việt Nam</p>
+                </div>
+                <div class="sort-container">
+                    <label for="sort-select" class="sort-label">Sắp xếp:</label>
+                    <select id="sort-select" class="select-input">
+                        <option value="default">Mặc định</option>
+                        <option value="rating">Đánh giá cao nhất</option>
+                        <option value="popularity">Phổ biến nhất</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <span class="filter-title"><i data-lucide="map-pin"></i> Vùng miền:</span>
+                    <div class="filter-buttons" id="region-filters">
+                        <button class="filter-btn active" data-filter="region" data-value="all">Tất cả</button>
+                        <button class="filter-btn" data-filter="region" data-value="north">Miền Bắc</button>
+                        <button class="filter-btn" data-filter="region" data-value="central">Miền Trung</button>
+                        <button class="filter-btn" data-filter="region" data-value="south">Miền Nam</button>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <span class="filter-title"><i data-lucide="compass"></i> Loại hình:</span>
+                    <div class="filter-buttons" id="category-filters">
+                        <button class="filter-btn active" data-filter="category" data-value="all">Tất cả</button>
+                        <button class="filter-btn" data-filter="category" data-value="nature">Thiên nhiên</button>
+                        <button class="filter-btn" data-filter="category" data-value="culture">Văn hóa</button>
+                        <button class="filter-btn" data-filter="category" data-value="adventure">Phiêu lưu</button>
+                        <button class="filter-btn" data-filter="category" data-value="resort">Nghỉ dưỡng</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Destination Grid -->
+            <div class="destination-grid" id="destination-grid">
+                <!-- Cards dynamically generated here -->
+            </div>
+
+            <div class="no-results hidden" id="no-results">
+                <i data-lucide="alert-circle" class="no-results-icon"></i>
+                <p>Không tìm thấy địa điểm nào khớp với bộ lọc của bạn.</p>
+                <button class="btn-secondary" id="reset-filters-btn">Đặt lại bộ lọc</button>
+            </div>
+        </section>
+
+        <!-- Itinerary Planner Section -->
+        <section id="planner" class="section section-planner">
+            <div class="planner-wrapper">
+                <div class="planner-info">
+                    <span class="badge">Tính Năng Đặc Biệt</span>
+                    <h2 class="section-title text-left">Lên Kế Hoạch Cho Chuyến Đi</h2>
+                    <p class="section-subtitle text-left">Tự tay thiết kế lịch trình hoàn hảo cho chuyến phiêu lưu tiếp
+                        theo của bạn. Lưu trữ, xuất bản và mang theo bên mình.</p>
+
+                    <div class="planner-steps">
+                        <div class="step-item">
+                            <div class="step-num">1</div>
+                            <div class="step-text">
+                                <strong>Chọn điểm đến:</strong> Lựa chọn các điểm du lịch từ danh sách có sẵn.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-num">2</div>
+                            <div class="step-text">
+                                <strong>Đặt thời gian & Ghi chú:</strong> Chọn ngày đi, ngày về và lên danh sách việc
+                                cần làm.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-num">3</div>
+                            <div class="step-text">
+                                <strong>Theo dõi & Xuất:</strong> Xem toàn bộ hành trình trực quan và xuất bản in/PDF.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="planner-card">
+                    <h3 class="planner-card-title">Tạo Lịch Trình Mới</h3>
+                    <form id="itinerary-form">
+                        <div class="form-group">
+                            <label for="planner-destination">Điểm đến</label>
+                            <select id="planner-destination" class="form-control" required>
+                                <option value="" disabled selected>Chọn điểm đến của bạn...</option>
+                                <!-- Dynamically populated -->
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="planner-start-date">Ngày bắt đầu</label>
+                                <input type="date" id="planner-start-date" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="planner-end-date">Ngày kết thúc</label>
+                                <input type="date" id="planner-end-date" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="planner-notes">Ghi chú hành trình / Dự định</label>
+                            <textarea id="planner-notes" class="form-control" rows="3"
+                                placeholder="Ví dụ: Chèo thuyền kayak buổi sáng, ăn tối bánh cuốn chả mực, chuẩn bị máy ảnh đầy pin..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary btn-block">Thêm vào Hành Trình</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Active Itineraries Display -->
+            <div class="active-itineraries" id="itineraries-display-section">
+                <h3 class="subsection-title"><i data-lucide="calendar"></i> Hành Trình Đã Lưu Của Bạn</h3>
+                <div class="itineraries-container" id="itineraries-container">
+                    <!-- Dynamic itinerary cards here -->
+                    <div class="empty-itinerary" id="empty-itinerary-msg">
+                        <i data-lucide="calendar-days" class="empty-icon"></i>
+                        <p>Bạn chưa có lịch trình du lịch nào. Hãy tạo mới bằng form ở trên nhé!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews & Feedback Section -->
+        <section id="reviews-section" class="section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Cộng Đồng Chia Sẻ</h2>
+                    <p class="section-subtitle">Những trải nghiệm chân thực từ cộng đồng đam mê xê dịch</p>
+                </div>
+            </div>
+
+            <div class="reviews-wrapper">
+                <!-- Review Form -->
+                <div class="review-form-card">
+                    <h3>Gửi Đánh Giá Của Bạn</h3>
+                    <form id="review-form">
+                        <div class="form-group">
+                            <label for="review-author">Họ và tên</label>
+                            <input type="text" id="review-author" class="form-control" placeholder="Ví dụ: Nguyễn Văn A"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="review-destination">Điểm đã đến</label>
+                            <select id="review-destination" class="form-control" required>
+                                <option value="" disabled selected>Chọn điểm đến bạn muốn đánh giá...</option>
+                                <!-- Dynamically populated -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Mức độ hài lòng</label>
+                            <div class="star-rating" id="review-stars">
+                                <i data-lucide="star" class="star" data-rating="1"></i>
+                                <i data-lucide="star" class="star" data-rating="2"></i>
+                                <i data-lucide="star" class="star" data-rating="3"></i>
+                                <i data-lucide="star" class="star" data-rating="4"></i>
+                                <i data-lucide="star" class="star" data-rating="5"></i>
+                            </div>
+                            <input type="hidden" id="review-rating-value" value="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="review-content">Nội dung đánh giá</label>
+                            <textarea id="review-content" class="form-control" rows="4"
+                                placeholder="Chia sẻ trải nghiệm, lời khuyên về ăn uống, di chuyển hoặc khách sạn..."
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Gửi Đánh Giá</button>
+                    </form>
+                </div>
+
+                <!-- Reviews Feed -->
+                <div class="reviews-feed">
+                    <h3>Đánh Giá Mới Nhất</h3>
+                    <div class="reviews-list" id="reviews-list">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section section-about">
+            <div class="about-grid">
+                <div class="about-image-container">
+                    <img src="./assets/hero.png" alt="Việt Nam Đẹp Bất Tận" class="about-img">
+                    <div class="about-floating-card">
+                        <span class="number">63</span>
+                        <span class="text">Tỉnh Thành<br>Trải Dài</span>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <span class="badge">Về Chúng Tôi</span>
+                    <h2 class="section-title text-left">Hành Trình Gìn Giữ & Lan Tỏa Vẻ Đẹp Việt</h2>
+                    <p><strong>Chạm Vào Việt Nam</strong> được xây dựng nhằm khơi dậy tình yêu quê hương đất nước và
+                        mong muốn quảng bá nét đẹp hoang sơ, tráng lệ của Việt Nam tới đông đảo du khách trong và ngoài
+                        nước.</p>
+                    <p>Chúng tôi tin rằng, mỗi chuyến đi không chỉ là việc di chuyển từ địa điểm này tới địa điểm khác,
+                        mà là một hành trình kết nối tâm hồn, tìm hiểu văn hóa địa phương sâu sắc và trân trọng từng
+                        khoảnh khắc tươi đẹp của thiên nhiên.</p>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <h4>95M+</h4>
+                            <p>Người dân thân thiện</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>3000km+</h4>
+                            <p>Đường bờ biển trải dài</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>30+</h4>
+                            <p>Vườn quốc gia kỳ thú</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="footer-logo"><span class="logo-accent">Chạm vào</span> Việt Nam</a>
+                <p>Cẩm nang hướng dẫn du lịch tự túc, khám phá văn hóa ẩm thực và lập lịch trình thông minh hàng đầu tại
+                    Việt Nam.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                    <a href="#" class="social-link" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                    <a href="#" class="social-link" aria-label="Youtube"><i data-lucide="youtube"></i></a>
+                    <a href="#" class="social-link" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Khám Phá</h4>
+                <ul>
+                    <li><a href="#explore">Vịnh Hạ Long</a></li>
+                    <li><a href="#explore">Phố Cổ Hội An</a></li>
+                    <li><a href="#explore">Đỉnh Núi Sa Pa</a></li>
+                    <li><a href="#explore">Đảo Ngọc Phú Quốc</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Tính Năng</h4>
+                <ul>
+                    <li><a href="#explore">Tìm Kiếm Điểm Đến</a></li>
+                    <li><a href="#planner">Lên Kế Hoạch</a></li>
+                    <li><a href="#reviews-section">Đọc Đánh Giá</a></li>
+                    <li><a href="#about">Về Chúng Tôi</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Liên Hệ</h4>
+                <ul class="contact-info">
+                    <li><i data-lucide="mail"></i> info@chamvaovietnam.vn</li>
+                    <li><i data-lucide="phone"></i> +84 1900 6868</li>
+                    <li><i data-lucide="map-pin"></i> 12 Tôn Thất Thuyết, Hà Nội, Việt Nam</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Chạm Vào Việt Nam. Tất cả quyền được bảo lưu.</p>
+        </div>
+    </footer>
+
+    <!-- Destination Details Modal -->
+    <div class="modal" id="destination-modal" aria-hidden="true" role="dialog">
+        <div class="modal-backdrop" id="modal-close-backdrop"></div>
+        <div class="modal-content-wrapper">
+            <button class="modal-close-btn" id="modal-close-btn" aria-label="Close modal">
+                <i data-lucide="x"></i>
+            </button>
+            <div class="modal-body" id="modal-body-content">
+                <!-- Dynamically populated modal content -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
